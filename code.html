@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skyline Residences - Luxury Real Estate</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .editable {
+            border: 1px solid transparent;
+            transition: border 0.3s;
+        }
+        .editable:focus {
+            border: 1px solid #3b82f6;
+            outline: none;
+        }
+        .hero {
+            background: linear-gradient(to bottom right, #1e3a8a, #3b82f6);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+        .hero img {
+            z-index: 0;
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100vw;
+            height: 100%;
+            object-fit: cover;
+            animation: fadeIn 2s ease-in;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .section {
+            animation: fadeIn 1.5s ease-in;
+        }
+        .gallery img {
+            transition: transform 0.3s;
+        }
+        .gallery img:hover {
+            transform: scale(1.05);
+        }
+        .edit-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #3b82f6;
+            color: white;
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header/Navbar -->
+    <header class="bg-white shadow-md sticky top-0 z-10">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-blue-600">
+                Skyline Residences
+            </div>
+            <ul class="hidden md:flex space-x-6">
+                <li><a href="#about" class="text-gray-700 hover:text-blue-600">About</a></li>
+                <li><a href="#amenities" class="text-gray-700 hover:text-blue-600">Amenities</a></li>
+                <li><a href="#gallery" class="text-gray-700 hover:text-blue-600">Gallery</a></li>
+                <li><a href="#contact" class="text-gray-700 hover:text-blue-600">Contact</a></li>
+            </ul>
+            <div class="md:hidden">
+                <button id="menu-btn" class="text-gray-700">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden bg-white px-6 pb-4">
+            <a href="#about" class="block py-2 text-gray-700 hover:text-blue-600">About</a>
+            <a href="#amenities" class="block py-2 text-gray-700 hover:text-blue-600">Amenities</a>
+            <a href="#gallery" class="block py-2 text-gray-700 hover:text-blue-600">Gallery</a>
+            <a href="#contact" class="block py-2 text-gray-700 hover:text-blue-600">Contact</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero h-screen flex items-center justify-center">
+        <div class="hero-content">
+            <h1 class="text-4xl md:text-6xl font-bold mb-4 editable" contenteditable="true" id="hero-title">Skyline Residences</h1>
+            <p class="text-xl mb-8 editable" contenteditable="true" id="hero-subtitle">Luxury Living in the Heart of the City</p>
+            <a href="#contact" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition duration-300">Learn More</a>
+        </div>
+        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/30a8adcb-1b4f-4aad-823e-5db0b79ae099.png" alt="Impressive modern luxury high-rise apartment building at sunset with reflective glass walls, city skyline in the background, and warm golden hues illuminating the structure from the sky" />
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 container mx-auto px-6 section">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-gray-800 editable" contenteditable="true" id="about-title">About the Project</h2>
+            <p class="text-gray-600 editable" contenteditable="true" id="about-text">Skyline Residences offers breathtaking views, premium amenities, and unparalleled comfort in a prime location. Designed for urban professionals seeking sophistication and relaxation.</p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+            <div>
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/cc5dbf82-529b-4197-8216-6bd612d85b2d.png" alt="Elegant and expansive lobby interior of a luxury apartment complex with marble floors, modern chandeliers, plush seating areas, large windows overlooking the city, and minimalist design with natural stone countertops at the reception desk" class="rounded-lg shadow-lg" />
+            </div>
+            <div>
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4 editable" contenteditable="true" id="about-detail-title">Why Choose Us?</h3>
+                <ul class="text-gray-600 space-y-2 editable" contenteditable="true" id="about-detail-list">
+                    <li>• Prime location with easy access to business districts and entertainment.</li>
+                    <li>• State-of-the-art security and smart home features.</li>
+                    <li>• Eco-friendly design with energy-efficient appliances.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Amenities Section -->
+    <section id="amenities" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-800 editable" contenteditable="true" id="amenities-title">World-Class Amenities</h2>
+                <p class="text-gray-600 editable" contenteditable="true" id="amenities-text">Enjoy a lifestyle of luxury with our comprehensive amenities designed for modern living.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                    <i data-lucide="dumbbell" class="w-12 h-12 text-blue-600 mb-4"></i>
+                    <h3 class="text-xl font-semibold text-gray-800 editable" contenteditable="true">Fitness Center</h3>
+                    <p class="text-gray-600 editable" contenteditable="true">Fully equipped gym with personal trainers.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                    <i data-lucide="waves" class="w-12 h-12 text-blue-600 mb-4"></i>
+                    <h3 class="text-xl font-semibold text-gray-800 editable" contenteditable="true">Swimming Pool</h3>
+                    <p class="text-gray-600 editable" contenteditable="true">Infinity pool with city views.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                    <i data-lucide="parking-circle" class="w-12 h-12 text-blue-600 mb-4"></i>
+                    <h3 class="text-xl font-semibold text-gray-800 editable" contenteditable="true">Parking</h3>
+                    <p class="text-gray-600 editable" contenteditable="true">Secure underground parking for residents.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-16 container mx-auto px-6 section">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-gray-800 editable" contenteditable="true" id="gallery-title">Project Gallery</h2>
+            <p class="text-gray-600 editable" contenteditable="true" id="gallery-text">Take a virtual tour of our luxurious spaces.</p>
+        </div>
+        <div class="gallery grid md:grid-cols-3 gap-4">
+            <div class="overflow-hidden rounded-lg shadow-lg">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/20fbd34d-d541-4e59-965b-68564f42a846.png" alt="Spacious luxury apartment living room with floor-to-ceiling windows showing panoramic city skyline, hardwood floors, modern sofa and armchairs, coffee table, and chandelier lighting" />
+            </div>
+            <div class="overflow-hidden rounded-lg shadow-lg">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/a27994d0-cb8d-4a23-8d23-0bcc46af703b.png" alt="Stylish kitchen with granite countertops, stainless steel appliances, island counter with stools, recessed lighting, and cupboard doors in soft white tones" />
+            </div>
+            <div class="overflow-hidden rounded-lg shadow-lg">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/164738f7-a5bd-4b66-80b4-ca329599076d.png" alt="Serene bedroom with king-size bed, plush bedding in neutral colors, bedside tables, large window with curtains, and walk-in closet door open" />
+            </div>
+            <div class="overflow-hidden rounded-lg shadow-lg">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/baa60afc-f67b-4edf-be80-bf20cd327dbb.png" alt="Private rooftop terrace with lounge chairs, potted plants, outdoor dining table, string lights, and distant city lights at night" />
+            </div>
+            <div class="overflow-hidden rounded-lg shadow-lg">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d57102e5-a7bb-472a-bc6d-2274f10355c6.png" alt="Lush green garden area with walking paths, benches, water fountain, manicured hedges, and building facade in the background" />
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-800 editable" contenteditable="true" id="contact-title">Contact Us</h2>
+                <p class="text-gray-600 editable" contenteditable="true" id="contact-text">Ready to make Skyline Residences your home? Get in touch!</p>
+            </div>
+            <div class="max-w-md mx-auto bg-white p-8 rounded-lg shadow-md">
+                <form>
+                    <div class="mb-4">
+                        <label for="name" class="block text-sm font-medium text-gray-700">Name</label>
+                        <input type="text" id="name" name="name" class="mt-1 block w-full px-3 py-2 border rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+                    <div class="mb-4">
+                        <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+                        <input type="email" id="email" name="email" class="mt-1 block w-full px-3 py-2 border rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+                    <div class="mb-4">
+                        <label for="message" class="block text-sm font-medium text-gray-700">Message</label>
+                        <textarea id="message" name="message" rows="4" class="mt-1 block w-full px-3 py-2 border rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-gray-800 text-white text-center">
+        <p class="editable" contenteditable="true" id="footer-text">© 2023 Skyline Residences. All rights reserved.</p>
+    </footer>
+
+    <!-- Edit Toggle Button -->
+    <div id="edit-toggle" class="edit-toggle" onclick="toggleEditMode()" title="Toggle Edit Mode">
+        <i data-lucide="edit"></i>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Edit mode toggle
+        let editMode = false;
+        function toggleEditMode() {
+            editMode = !editMode;
+            const focusable = document.querySelectorAll('.editable');
+            focusable.forEach(el => {
+                el.style.pointerEvents = editMode ? 'auto' : 'none';
+            });
+            alert(editMode ? 'Edit mode enabled. Click on text to edit.' : 'Edit mode disabled.');
+        }
+
+        // Save changes to localStorage on blur
+        const editableElements = document.querySelectorAll('[contenteditable="true"]');
+        editableElements.forEach(el => {
+            el.addEventListener('blur', () => {
+                if (editMode) {
+                    localStorage.setItem(el.id, el.innerText);
+                }
+            });
+        });
+
+        // Load saved content on page load
+        window.addEventListener('load', () => {
+            editableElements.forEach(el => {
+                const saved = localStorage.getItem(el.id);
+                if (saved) {
+                    el.innerText = saved;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+</content>
+</create_file>
